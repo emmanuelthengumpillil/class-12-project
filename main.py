@@ -176,3 +176,35 @@ def logout(current_user: str = Depends(get_current_user)):
     response = RedirectResponse(url="/signin?message=Logged+out+successfully", status_code=status.HTTP_303_SEE_OTHER)
     response.delete_cookie(key="session_token")
     return response
+
+
+# Revenue
+@app.get("/revenue")
+def show_revenue(request: Request, current_user: str = Depends(get_current_user)):
+    result = database.get_all_revenue()
+    return templates.TemplateResponse(request, "revenue.html", {'result': result})
+
+@app.get("/revenue/add")
+def show_add_revenue_form(request: Request, current_user: str = Depends(get_current_user)):
+    return templates.TemplateResponse(request, "add_revenue.html")
+
+@app.post("/revenue/add")
+def add_revenue(request: Request,
+                customer_id: int = Form(...),
+                amount: float = Form(...),
+                current_user: str = Depends(get_current_user)):
+    values = {'customer_id': customer_id, 'amount': amount}
+    database.add_revenue(values)
+    return RedirectResponse(url="/revenue", status_code=303)
+
+@app.post("/revenue/search")
+def search_revenue(request: Request, customer_id: int = Form(...), current_user: str = Depends(get_current_user)):
+    result = database.search_revenue_by_customer({'customer_id': customer_id})
+    message = None if result else f"No revenue found for customer ID '{customer_id}'"
+    return templates.TemplateResponse(request, "revenue.html", {'result': result, 'message': message})
+
+@app.post("/revenue/delete/{id}")
+def delete_revenue(request: Request, id: int, current_user: str = Depends(get_current_user)):
+    database.delete_revenue(id)
+    return RedirectResponse(url="/revenue", status_code=303)
+
