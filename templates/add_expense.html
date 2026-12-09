@@ -1,15 +1,15 @@
 {% extends "base_crm.html" %}
 
 {% block title %}
-    PlugPal - Add Revenue
+    PlugPal - Add Expense
 {% endblock title %}
 
 {% block content %}
 <main class="min-w-0 flex-1 flex items-center justify-center bg-zinc-50 p-6">
     <div class="w-full max-w-md bg-white rounded-2xl border border-zinc-200 shadow-sm p-8">
-        <h1 class="text-3xl font-bold text-center text-zinc-900 mb-6">Add Revenue</h1>
+        <h1 class="text-3xl font-bold text-center text-zinc-900 mb-6">Add Expense</h1>
         
-        <form action="/revenue/add" method="post" class="space-y-4">
+        <form action="/expenses/add" method="post" class="space-y-4">
             <div>
                 <label class="block text-sm font-medium text-zinc-800 mb-1">Customer ID</label>
                 <input type="number" name="customer_id" placeholder="Enter customer ID" required
@@ -24,7 +24,7 @@
 
             <div class="pt-2">
                 <button type="submit" class="w-full py-2.5 px-4 bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm rounded-lg shadow-sm transition-colors">
-                    Add Revenue
+                    Add Expense
                 </button>
             </div>
         </form>
