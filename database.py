@@ -144,7 +144,7 @@ def increment_signin_count(values):
 
 # Revenue
 def get_all_revenue():
-    query = "select * from revenue order by id desc"
+    query = "select * from revenue order by id"
     return connect_sql(query)
 
 def add_revenue(values):
@@ -169,7 +169,7 @@ def delete_revenue(id):
 
 # Expense
 def get_all_expenses():
-    query = "select * from expenses order by id desc"
+    query = "select * from expenses order by id"
     return connect_sql(query)
 
 def add_expense(values):

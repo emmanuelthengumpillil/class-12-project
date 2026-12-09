@@ -208,7 +208,21 @@ def delete_revenue(request: Request, id: int, current_user: str = Depends(get_cu
     database.delete_revenue(id)
     return RedirectResponse(url="/revenue", status_code=303)
 
+@app.get("/revenue/edit/{id}")
+def show_edit_revenue_form(request: Request, id: int, current_user: str = Depends(get_current_user)):
+    values = {'id': id}
+    rows = database.search_revenue_by_id(values)
+    return templates.TemplateResponse(request, "edit_revenue.html", {'values': rows[0]})
 
+@app.post("/revenue/edit/{id}")
+def edit_revenue(request: Request,
+                 id: int,
+                 customer_id: int = Form(...),
+                 amount: float = Form(...),
+                 current_user: str = Depends(get_current_user)):
+    values = {'id': id, 'customer_id': customer_id, 'amount': amount}
+    database.edit_revenue(values)
+    return RedirectResponse(url="/revenue", status_code=303)
 
 # Expenses
 @app.get("/expenses")
@@ -238,4 +252,20 @@ def search_expenses(request: Request, customer_id: int = Form(...), current_user
 @app.post("/expenses/delete/{id}")
 def delete_expense(request: Request, id: int, current_user: str = Depends(get_current_user)):
     database.delete_expense(id)
+    return RedirectResponse(url="/expenses", status_code=303)
+
+@app.get("/expenses/edit/{id}")
+def show_edit_expense_form(request: Request, id: int, current_user: str = Depends(get_current_user)):
+    values = {'id': id}
+    rows = database.search_expense_by_id(values)
+    return templates.TemplateResponse(request, "edit_expenses.html", {'values': rows[0]})
+
+@app.post("/expenses/edit/{id}")
+def edit_expense(request: Request,
+                 id: int,
+                 customer_id: int = Form(...),
+                 amount: float = Form(...),
+                 current_user: str = Depends(get_current_user)):
+    values = {'id': id, 'customer_id': customer_id, 'amount': amount}
+    database.edit_expense(values)
     return RedirectResponse(url="/expenses", status_code=303)
