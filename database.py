@@ -141,3 +141,28 @@ def increment_signin_count(values):
     query = "update {} set signin_count = signin_count + 1 where email like '{}'".format(values['table'], values['email'])
     result = connect_sql(query)
     return True
+
+# Revenue
+def get_all_revenue():
+    query = "select * from revenue order by id desc"
+    return connect_sql(query)
+
+def add_revenue(values):
+    query = "insert into revenue (customer_id, amount, description) values ({}, {}, '{}')".format(values['customer_id'], values['amount'], values['description'])
+    connect_sql(query)
+    return values
+
+def search_revenue_by_id(values):
+    query = "select * from revenue where id = {}".format(values['id'])
+    return connect_sql(query)
+
+
+def edit_revenue(values):
+    query = "update revenue set customer_id = {}, amount = {}, description = '{}' where id = {}".format(values['customer_id'], values['amount'], values['description'], values['id'])
+    connect_sql(query)
+    return values
+
+def delete_revenue(id):
+    query = "delete from revenue where id = {}".format(id)
+    connect_sql(query)
+    return "Removed Successfully"
