@@ -176,10 +176,6 @@ def search_expense_by_id(values):
     query = "select * from expenses where id = {}".format(values['id'])
     return connect_sql(query)
 
-def search_expense_by_customer(values):
-    query = "select * from expenses where customer_id = {}".format(values['customer_id'])
-    return connect_sql(query)
-
 
 def delete_expense(id):
     query = "delete from expenses where id = {}".format(id)
