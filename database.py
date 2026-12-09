@@ -166,3 +166,32 @@ def delete_revenue(id):
     query = "delete from revenue where id = {}".format(id)
     connect_sql(query)
     return "Removed Successfully"
+
+# Expense
+def get_all_expenses():
+    query = "select * from expenses order by id desc"
+    return connect_sql(query)
+
+def add_expense(values):
+    query = "insert into expenses (customer_id, amount) values ({}, {})".format(values['customer_id'], values['amount'])
+    connect_sql(query)
+    return values
+
+def search_expense_by_id(values):
+    query = "select * from expenses where id = {}".format(values['id'])
+    return connect_sql(query)
+
+def search_expense_by_customer(values):
+    query = "select * from expenses where customer_id = {}".format(values['customer_id'])
+    return connect_sql(query)
+
+def edit_expense(values):
+    query = "update expenses set customer_id = {}, amount = {} where id = {}".format(values['customer_id'], values['amount'], values['id'])
+    connect_sql(query)
+    return values
+
+def delete_expense(id):
+    query = "delete from expenses where id = {}".format(id)
+    connect_sql(query)
+    return "Removed Successfully"
+
