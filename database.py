@@ -2,6 +2,31 @@ import mysql.connector as Ms
 import datetime
 import credits as crd
 
+# Write into sql
+def connect_sql(query):
+    connector_obj = Ms.connect(host=crd.host, user=crd.user, password=crd.password, database=crd.database)
+    if connector_obj.is_connected():
+        cursor_obj = connector_obj.cursor(dictionary=True)
+        cursor_obj.execute(query)
+        if query.strip().lower().split()[0] in ['select', 'show', 'desc', 'describe']:
+            result = cursor_obj.fetchall()
+            connector_obj.close()
+            return result
+        else:
+            connector_obj.commit()
+            connector_obj.close()
+            return None
+    else:
+        message = "Connection Failed"
+        return message
+
+# Showig the contents
+def show_from_sql():
+    table_name = 'customers'
+    query = "Select * from {} order by id".format(table_name)
+    content = connect_sql(query)
+    return content
+
 # ADD CUSTOMER
 def add_customer(user):
     now = datetime.datetime.now()
@@ -74,14 +99,14 @@ def signup_customer(user):
     return False
 
 # SETUP
-def setup_database():
-    database_name = crd.database
-    query1 = "Create database if not exists {}".format(database_name)
-    connect_sql(query1)
-    query2 = "Use {}".format(database_name)
-    connect_sql(query2)
-    message = "MySql setup successfull"
-    return message
+# def setup_database():
+#     database_name = crd.database
+#     query1 = "Create database if not exists {}".format(database_name)
+#     connect_sql(query1)
+#     query2 = "Use {}".format(database_name)
+#     connect_sql(query2)
+#     message = "MySql setup successfull"
+#     return message
 
 def setup_tables():
     query1 = "Create table if not exists customers(customer_id int auto_increment primary key, name varchar(75) not null, phone char(12) not null, email varchar(200) not null, date_modified date not null)"
@@ -96,18 +121,6 @@ def setup_tables():
     return message
 
 
-def show_from_sql():
-    table_name = 'customers'
-    query = "Select * from {} order by id".format(table_name)
-    content = connect_sql(query)
-    return content
-
-def no_of_users():
-    table_name = 'customers'
-    query = "Select count(*) as count from {} order by id".format(table_name)
-    content = connect_sql(query)
-    return content
-
 def show_tables():
     query = "show tables"
     result = connect_sql(query)
@@ -118,22 +131,6 @@ def desc_table(tablename):
     result = connect_sql(query)
     return result
 
-def connect_sql(query):
-    connector_obj = Ms.connect(host=crd.host, user=crd.user, password=crd.password, database=crd.database)
-    if connector_obj.is_connected():
-        cursor_obj = connector_obj.cursor(dictionary=True)
-        cursor_obj.execute(query)
-        if query.strip().lower().split()[0] in ['select', 'show', 'desc', 'describe']:
-            result = cursor_obj.fetchall()
-            connector_obj.close()
-            return result
-        else:
-            connector_obj.commit()
-            connector_obj.close()
-            return None
-    else:
-        message = "Connection Failed"
-        return message
 
 def signin_count(values):
     query = "select signin_count from {} where email = '{}'".format(values['table'], values['email'])
@@ -143,4 +140,4 @@ def signin_count(values):
 def increment_signin_count(values):
     query = "update {} set signin_count = signin_count + 1 where email like '{}'".format(values['table'], values['email'])
     result = connect_sql(query)
-    return result
+    return True

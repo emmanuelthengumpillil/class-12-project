@@ -162,10 +162,6 @@ def show_tables(limit: int = None, request = Request, current_user: str = Depend
         return templates.TemplateResponse(request, "show_tables.html", {"result": result, "limit": limit})
     return templates.TemplateResponse(request, "show_tables.html", {"result": result, "limit": None})
 
-@app.get("/desc{tablename: str}")
-def desc_table(tablename):
-    result = database.desc_table(tablename)
-    return result
 
 
 # PROFILE
