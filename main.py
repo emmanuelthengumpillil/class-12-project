@@ -208,3 +208,34 @@ def delete_revenue(request: Request, id: int, current_user: str = Depends(get_cu
     database.delete_revenue(id)
     return RedirectResponse(url="/revenue", status_code=303)
 
+
+
+# Expenses
+@app.get("/expenses")
+def show_expenses(request: Request, current_user: str = Depends(get_current_user)):
+    result = database.get_all_expenses()
+    return templates.TemplateResponse(request, "expenses.html", {'result': result})
+
+@app.get("/expenses/add")
+def show_add_expense_form(request: Request, current_user: str = Depends(get_current_user)):
+    return templates.TemplateResponse(request, "add_expenses.html")
+
+@app.post("/expenses/add")
+def add_expense(request: Request,
+                customer_id: int = Form(...),
+                amount: float = Form(...),
+                current_user: str = Depends(get_current_user)):
+    values = {'customer_id': customer_id, 'amount': amount}
+    database.add_expense(values)
+    return RedirectResponse(url="/expenses", status_code=303)
+
+@app.post("/expenses/search")
+def search_expenses(request: Request, customer_id: int = Form(...), current_user: str = Depends(get_current_user)):
+    result = database.search_expense_by_customer({'customer_id': customer_id})
+    message = None if result else f"No expenses found for customer ID '{customer_id}'"
+    return templates.TemplateResponse(request, "expenses.html", {'result': result, 'message': message})
+
+@app.post("/expenses/delete/{id}")
+def delete_expense(request: Request, id: int, current_user: str = Depends(get_current_user)):
+    database.delete_expense(id)
+    return RedirectResponse(url="/expenses", status_code=303)
