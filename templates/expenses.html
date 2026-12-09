@@ -51,9 +51,6 @@
                                 <form action="/expenses/delete/{{ line.id }}" method="post">
                                     <button type="submit" class="text-zinc-800 hover:text-red-600 font-medium text-sm">Delete</button>
                                 </form>
-                                <form action="/expenses/edit/{{ line.id }}" method="get">
-                                    <button type="submit" class="text-zinc-700 hover:text-blue-600 text-sm">Edit</button>
-                                </form>
                             </td>
                         </tr>
                     {% endfor %}

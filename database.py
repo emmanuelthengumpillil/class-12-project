@@ -148,7 +148,7 @@ def get_all_revenue():
     return connect_sql(query)
 
 def add_revenue(values):
-    query = "insert into revenue (customer_id, amount, description) values ({}, {}, '{}')".format(values['customer_id'], values['amount'], values['description'])
+    query = "insert into revenue (customer_id, amount) values ({}, {})".format(values['customer_id'], values['amount'])
     connect_sql(query)
     return values
 
@@ -156,11 +156,6 @@ def search_revenue_by_id(values):
     query = "select * from revenue where id = {}".format(values['id'])
     return connect_sql(query)
 
-
-def edit_revenue(values):
-    query = "update revenue set customer_id = {}, amount = {}, description = '{}' where id = {}".format(values['customer_id'], values['amount'], values['description'], values['id'])
-    connect_sql(query)
-    return values
 
 def delete_revenue(id):
     query = "delete from revenue where id = {}".format(id)
@@ -185,10 +180,6 @@ def search_expense_by_customer(values):
     query = "select * from expenses where customer_id = {}".format(values['customer_id'])
     return connect_sql(query)
 
-def edit_expense(values):
-    query = "update expenses set customer_id = {}, amount = {} where id = {}".format(values['customer_id'], values['amount'], values['id'])
-    connect_sql(query)
-    return values
 
 def delete_expense(id):
     query = "delete from expenses where id = {}".format(id)
